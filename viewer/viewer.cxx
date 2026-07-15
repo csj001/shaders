@@ -6,6 +6,7 @@
 
 #include "appglfw.hxx"
 #include <vector>
+#include <string>
 #include <iostream>
 #include <type_traits>
 #include <cassert>
@@ -1032,22 +1033,19 @@ GLuint model_t::load_buffer(const cgltf_buffer* buffer) {
 }
 
 GLuint model_t::load_image(const cgltf_image* image, const char* base) {
-  char path[260];
-
   const char* s0 = strrchr(base, '/');
   const char* s1 = strrchr(base, '\\');
   const char* slash = s0 ? (s1 && s1 > s0 ? s1 : s0) : s1;
 
-  if(slash) {
-    size_t prefix = slash - base + 1;
-    strncpy(path, base, prefix);
-    strcpy(path + prefix, image->uri);
+  // Concatenate the base directory with the glTF-supplied image URI. Use a
+  // std::string so an arbitrarily long, file-controlled URI cannot overflow a
+  // fixed-size stack buffer.
+  std::string path;
+  if(slash)
+    path.assign(base, slash - base + 1);
+  path += image->uri;
 
-  } else {
-    strcpy(path, image->uri);
-  }
-
-  return ::load_texture(path);
+  return ::load_texture(path.c_str());
 }
 
 sampler_t model_t::load_sampler(const cgltf_sampler* sampler) {
