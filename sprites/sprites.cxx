@@ -40,7 +40,7 @@ inline sprite_sheet_t::sprite_sheet_t(const char* metadata, const char* image) {
   // Load in each row of the sprite sheet.
   char name[64];
   int left, top, right, bottom;
-  while(5 == fscanf(f, "%s %d %d %d %d", name, &left, &top, &right, &bottom)) {
+  while(5 == fscanf(f, "%63s %d %d %d %d", name, &left, &top, &right, &bottom)) {
     sprites.push_back({
       name, left, top, right - left, bottom - top
     });
