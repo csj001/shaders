@@ -32,7 +32,10 @@ inline sprite_sheet_t::sprite_sheet_t(const char* metadata, const char* image) {
   // The first three numbers in the sprite sheet are rgb components of the
   // transparency color.
   int r, g, b;
-  fscanf(f, "%d %d %d", &r, &g, &b);
+  if(3 != fscanf(f, "%d %d %d", &r, &g, &b)) {
+    printf("Cannot parse transparency color from %s\n", metadata);
+    exit(1);
+  }
 
   // Get a transparent pixel value.
   transparent = r | (g<< 8) | (b<< 16) | (255<< 24);
@@ -399,8 +402,15 @@ void app_t::display() {
 }
 
 int main() {
-  glfwInit();
-  gl3wInit();
+  if(GLFW_FALSE == glfwInit()) {
+    fprintf(stderr, "Failed to initialize GLFW\n");
+    return 1;
+  }
+
+  if(0 != gl3wInit()) {
+    fprintf(stderr, "Failed to initialize gl3w\n");
+    return 1;
+  }
 
   app_t app;
   app.loop();

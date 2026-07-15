@@ -11,6 +11,7 @@
 #include <GLFW/glfw3.h>
 #include <cmath>
 #include <cstdio>
+#include <cstdlib>
 #include <cfloat>
 #include <cstring>
 
@@ -319,10 +320,19 @@ private:
     GLenum severity, GLsizei length, const GLchar* message, 
     const void* user_param);
 
+  static void _error_callback(int error, const char* description);
+
   void register_callbacks();
 };
 
+void app_t::_error_callback(int error, const char* description) {
+  fprintf(stderr, "GLFW error %d: %s\n", error, description);
+}
+
 app_t::app_t(const char* name, int width, int height) {
+  // Surface GLFW errors instead of letting them pass silently.
+  glfwSetErrorCallback(_error_callback);
+
   glfwWindowHint(GLFW_DOUBLEBUFFER, 1);
   glfwWindowHint(GLFW_DEPTH_BITS, 24);
   glfwWindowHint(GLFW_STENCIL_BITS, 8);
@@ -335,6 +345,10 @@ app_t::app_t(const char* name, int width, int height) {
   glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 6);
 
   window = glfwCreateWindow(width, height, name, nullptr, nullptr);
+  if(!window) {
+    fprintf(stderr, "Cannot create GLFW window '%s'\n", name);
+    exit(1);
+  }
   glfwMakeContextCurrent(window);
   glfwSwapInterval(1);
 

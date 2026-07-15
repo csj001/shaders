@@ -87,8 +87,8 @@ void read_tipsy_file(vector<real4> &bodyPositions,
 
     if (!inputFile.is_open())
     {
-        cout << "Can't open input file \n";
-        exit(EXIT_SUCCESS);
+        cerr << "Can't open input file: " << fullFileName << "\n";
+        exit(EXIT_FAILURE);
     }
 
     dump  h;

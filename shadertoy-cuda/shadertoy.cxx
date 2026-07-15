@@ -3748,8 +3748,15 @@ void app_t::set_active_shader(shader_program_t shader) {
 
 
 int main() {
-  glfwInit();
-  gl3wInit();
+  if(GLFW_FALSE == glfwInit()) {
+    fprintf(stderr, "Failed to initialize GLFW\n");
+    return 1;
+  }
+
+  if(0 != gl3wInit()) {
+    fprintf(stderr, "Failed to initialize gl3w\n");
+    return 1;
+  }
   
   app_t app;
   app.loop();
