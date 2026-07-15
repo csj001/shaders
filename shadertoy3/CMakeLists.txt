@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.9)
 
 project(shadertoy3)
 
-include_directories(../thirdparty/imgui)
+include_directories(../thirdparty/imgui ../include)
 
 set(SOURCE_FILES
   shadertoy3.cxx

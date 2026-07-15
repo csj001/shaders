@@ -34,24 +34,7 @@ const char* enum_to_string(type_t x) {
 }
 
 
-namespace imgui {
-  // imgui attribute tags.
-  using color3   [[attribute]] = void;
-  using color4   [[attribute]] = void;
-  
-  template<typename type_t>
-  struct minmax_t {
-    type_t min, max;
-  };
-  using range_float [[attribute]] = minmax_t<float>;
-  using range_int   [[attribute]] = minmax_t<int>;
-
-  // Resolution for drag.
-  using drag_float [[attribute]] = float;
-
-  using title    [[attribute]] = const char*;
-  using url      [[attribute]] = const char*;
-}
+#include "imgui_bindings.hxx"
 
 // Return true if any option has changed.
 template<typename options_t>
