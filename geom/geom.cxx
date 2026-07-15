@@ -273,8 +273,15 @@ void myapp_t::key_callback(int key, int scancode, int action, int mods) {
 }
 
 int main() {
-  glfwInit();
-  gl3wInit();
+  if(GLFW_FALSE == glfwInit()) {
+    fprintf(stderr, "Failed to initialize GLFW\n");
+    return 1;
+  }
+
+  if(0 != gl3wInit()) {
+    fprintf(stderr, "Failed to initialize gl3w\n");
+    return 1;
+  }
   myapp_t myapp;
   myapp.loop();
 

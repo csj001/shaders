@@ -665,6 +665,10 @@ GLuint create_hdr_cubemap(const char* path) {
 
   const char* data = (const char*)mmap(nullptr, statbuf.st_size, PROT_READ, 
     MAP_PRIVATE, fd, 0);
+  if(MAP_FAILED == (void*)data) {
+    printf("cannot mmap file %s\n", path);
+    exit(1);
+  }
   const ktx2_header_t& header = *(const ktx2_header_t*)data;
 
   if(memcmp(header.identifier, ktx2_version, 12)) {
@@ -1542,8 +1546,15 @@ void myapp_t::display() {
 }
 
 int main(int argc, char** argv) {
-  glfwInit();
-  gl3wInit();
+  if(GLFW_FALSE == glfwInit()) {
+    fprintf(stderr, "Failed to initialize GLFW\n");
+    return 1;
+  }
+
+  if(0 != gl3wInit()) {
+    fprintf(stderr, "Failed to initialize gl3w\n");
+    return 1;
+  }
 
   const char* path = (2 == argc) ? 
     argv[1] :

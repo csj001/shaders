@@ -8,6 +8,10 @@
 GLuint load_texture(const char* path) {
   int width, height, comp;
   stbi_uc* data = stbi_load(path, &width, &height, &comp, STBI_rgb_alpha);
+  if(!data) {
+    fprintf(stderr, "Cannot load texture %s: %s\n", path, stbi_failure_reason());
+    exit(1);
+  }
 
   GLuint texture;
   glCreateTextures(GL_TEXTURE_2D, 1, &texture);
@@ -32,12 +36,23 @@ GLuint load_cubemap(const char* (&paths)[6]) {
 
   int width, height, comp;
   stbi_uc* data = stbi_load(paths[0], &width, &height, &comp, STBI_rgb_alpha);
+  if(!data) {
+    fprintf(stderr, "Cannot load cubemap face %s: %s\n", paths[0],
+      stbi_failure_reason());
+    exit(1);
+  }
 
   glTextureStorage2D(cubemap, 1, GL_RGBA8, width, height);
 
   for(int face = 0; face < 6; ++face) {
-    if(face)
+    if(face) {
       data = stbi_load(paths[face], &width, &height, &comp, STBI_rgb_alpha);
+      if(!data) {
+        fprintf(stderr, "Cannot load cubemap face %s: %s\n", paths[face],
+          stbi_failure_reason());
+        exit(1);
+      }
+    }
 
     glTextureSubImage3D(cubemap, 0, 0, 0, face, width, height, 1, GL_RGBA,
       GL_UNSIGNED_BYTE, data);
